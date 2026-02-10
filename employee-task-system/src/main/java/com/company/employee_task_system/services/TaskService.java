@@ -6,6 +6,7 @@ import com.company.employee_task_system.enums.Role;
 import com.company.employee_task_system.enums.TaskStatus;
 import com.company.employee_task_system.repository.TaskRepository;
 import com.company.employee_task_system.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class TaskService {
     }
 
     //MANAGER ONLY --> task assigned by manager to employee
-    public Task createTask(Long managerId,String title,String description,Long employeeId){
+    public Task createTask(Long managerId,Long employeeId,String title,String description){
         //imp comments
         //"find a user by managerid"
         User manager=userRepo.findById(managerId)
@@ -58,6 +59,7 @@ public class TaskService {
     }
 
     // EMPLOYEE or MANAGER  --> updating task via status
+
     public Task  updateTaskStatus(Long taskId, TaskStatus status,Long userId){
         Task task=taskRepo.findById(taskId)
                 .orElseThrow(()-> new RuntimeException("Task not found"));

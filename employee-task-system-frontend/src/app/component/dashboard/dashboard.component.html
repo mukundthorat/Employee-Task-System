@@ -1,0 +1,58 @@
+<div class="dashboard">
+
+    <h1>Dashboard - {{user?.role}}</h1>
+    <h2>Name - {{user?.name}}</h2>
+    
+
+    <p class="error" *ngIf="error">{{error}}</p>
+
+    <!--Manager Only : create new task-->
+    <div *ngIf="user?.role === 'MANAGER'" class="task-create">
+        <h3>Create Task</h3>
+        <input type="text" placeholder="Title" [(ngModel)]="newTask.title" >
+        <input type="text" placeholder="Description" [(ngModel)]="newTask.description"/>
+        <input type="number" placeholder="Employee ID" [(ngModel)]="newTask.employeeId"/>
+        <button (click)="createTask()">Create Task</button>
+    </div>
+    
+    <!-- Tasks Table -->
+     <div *ngIf="user?.role !== 'ADMIN'">
+
+     <h3>Tasks</h3>
+     <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>Created By</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let task of tasks">
+                <td>{{task.id}}</td>
+                <td>{{ task.title }}</td>
+                <td>{{ task.description }}</td>
+                <td>{{ task.status }}</td>
+                <td>{{task.assignedTo.name}}</td>
+                <td>{{ task.createdBy.name }}</td>
+                <td>
+                    <!-- <button *ngIf="user?.role === 'EMPLOYEE'" (click)="updateTaskStatus(task,'DONE')">Mark Done</button>
+                    <button *ngIf="user?.role === 'MANAGER'" (click)="updateTaskStatus(task,'IN_PROGRESS')">In Progress</button> -->
+                    <select 
+                        [ngModel]="task.status"
+                        (ngModelChange)="updateTaskStatus(task,$event)"
+                    >
+                        <option value="TODO">TODO</option>
+                        <option value="IN_PROGRESS">IN_PROGRESS</option>
+                        <option value="DONE">DONE</option>
+                    </select>
+                </td>
+            </tr>
+        </tbody>
+     </table>
+     </div>
+</div>

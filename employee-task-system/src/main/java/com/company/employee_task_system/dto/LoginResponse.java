@@ -9,7 +9,11 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class LoginResponse {
-    private Long userId;
+
+    //the fields are important and case sensetive
+    // towards frontend entity if we want to use loalstorage
+    private Long id;
     private String name;
     private Role role;
+    private String email;
 }

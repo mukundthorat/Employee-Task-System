@@ -23,9 +23,10 @@ public class TaskController {
     public Task createTask(@RequestBody TaskRequest request){
         return taskService.createTask(
                 request.getManagerId(),
+                request.getEmployeeId(),
                 request.getTitle(),
-                request.getDescription(),
-                request.getEmployeeId()
+                request.getDescription()
+
         );
     }
 

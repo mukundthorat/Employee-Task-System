@@ -45,7 +45,8 @@ public class AuthService {
         return new LoginResponse(
                 user.getId(),
                 user.getName(),
-                user.getRole()
+                user.getRole(),
+                user.getEmail()
         );
     }
 

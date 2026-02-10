@@ -4,10 +4,7 @@ import com.company.employee_task_system.dto.LoginRequest;
 import com.company.employee_task_system.dto.LoginResponse;
 import com.company.employee_task_system.dto.RegisterRequest;
 import com.company.employee_task_system.services.AuthService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/auth")

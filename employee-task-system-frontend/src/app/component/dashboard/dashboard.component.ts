@@ -49,7 +49,7 @@ export class DashboardComponent implements OnInit{
           next: tasks => this.tasks = tasks,
           error: err => this.error = 'Failed to load tasks'
       });
-    }else if(this.user.role=== 'MANAGER' || this.user.role=== 'ADMIN'){
+    }else if(this.user.role=== 'MANAGER' ){
       this.taskService.getAllTasks().subscribe({
         next: tasks=>this.tasks=tasks,
         error:err =>this.error='Failed to load tasks'

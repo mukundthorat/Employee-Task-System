@@ -22,5 +22,6 @@ export class AuthService {
   register(name:string,email:string,password:string,role:string){
     return this.http.post(`${this.baseUrl}/register`,{name,email,password,role});
   }
+  
 
 }
